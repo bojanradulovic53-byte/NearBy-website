@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>NearBy — Branding Concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --coral: #FF6B57;
+    --coral-dark: #E8503C;
+    --teal: #2FC8B4;
+    --teal-dark: #1FA695;
+    --gold: #FFB84D;
+    --blush: #FFEFE6;
+    --plum: #3B2A4A;
+    --plum-soft: #6B5A7A;
+    --white: #FFFFFF;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--blush);
+    color: var(--plum);
+    padding: 0;
+  }
+
+  .display { font-family: 'Baloo 2', sans-serif; }
+
+  /* ===== NAV ===== */
+  nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24px 48px;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Baloo 2', sans-serif;
+    font-weight: 800;
+    font-size: 28px;
+    color: var(--plum);
+  }
+
+  .logo .pin {
+    width: 26px;
+    height: 26px;
+    position: relative;
+  }
+
+  nav .links {
+    display: flex;
+    gap: 32px;
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--plum-soft);
+  }
+
+  .nav-cta {
+    background: var(--coral);
+    color: white;
+    padding: 10px 22px;
+    border-radius: 100px;
+    font-weight: 700;
+    font-size: 15px;
+    box-shadow: 0 4px 14px rgba(255,107,87,0.35);
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    text-align: center;
+    padding: 60px 24px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-wordmark {
+    font-family: 'Baloo 2', sans-serif;
+    font-weight: 800;
+    font-size: 84px;
+    line-height: 0.95;
+    letter-spacing: -2px;
+    color: var(--plum);
+  }
+
+  .hero-wordmark .dot {
+    color: var(--coral);
+  }
+
+  .hero-sub {
+    max-width: 480px;
+    margin: 18px auto 0;
+    font-size: 19px;
+    color: var(--plum-soft);
+    font-weight: 500;
+    line-height: 1.5;
+  }
+
+  .hero-buttons {
+    margin-top: 30px;
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+  }
+
+  .btn-primary {
+    background: var(--coral);
+    color: white;
+    padding: 15px 32px;
+    border-radius: 100px;
+    font-weight: 700;
+    font-size: 16px;
+    box-shadow: 0 6px 18px rgba(255,107,87,0.4);
+  }
+
+  .btn-secondary {
+    background: white;
+    color: var(--plum);
+    padding: 15px 32px;
+    border-radius: 100px;
+    font-weight: 700;
+    font-size: 16px;
+    border: 2px solid #F0E0D6;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--plum);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 6px 16px;
+    border-radius: 100px;
+    margin-bottom: 20px;
+  }
+
+  /* floating decorative shapes */
+  .float-shape {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.5;
+  }
+
+  /* ===== SIGNATURE: pulse rings around location pin ===== */
+  .pin-hero {
+    width: 90px;
+    height: 90px;
+    margin: 0 auto 10px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 2.5px solid var(--coral);
+    opacity: 0;
+    animation: pulse 2.4s ease-out infinite;
+  }
+  .ring:nth-child(2) { animation-delay: 0.8s; }
+  .ring:nth-child(3) { animation-delay: 1.6s; }
+
+  @keyframes pulse {
+    0% { width: 34px; height: 34px; opacity: 0.7; }
+    100% { width: 100px; height: 100px; opacity: 0; }
+  }
+
+  .pin-core {
+    width: 34px;
+    height: 34px;
+    background: var(--coral);
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+    box-shadow: 0 4px 10px rgba(255,107,87,0.5);
+    z-index: 2;
+  }
+
+  /* ===== COLOR PALETTE STRIP ===== */
+  .palette {
+    display: flex;
+    max-width: 900px;
+    margin: 70px auto;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(59,42,74,0.12);
+  }
+
+  .swatch {
+    flex: 1;
+    height: 140px;
+    display: flex;
+    align-items: flex-end;
+    padding: 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    color: white;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.15);
+  }
+
+  /* ===== BROWSE PREVIEW SECTION ===== */
+  .section-title {
+    text-align: center;
+    font-family: 'Baloo 2', sans-serif;
+    font-weight: 700;
+    font-size: 32px;
+    margin-bottom: 8px;
+  }
+  .section-sub {
+    text-align: center;
+    color: var(--plum-soft);
+    font-weight: 500;
+    margin-bottom: 36px;
+  }
+
+  .browse-frame {
+    max-width: 900px;
+    margin: 0 auto 80px;
+    background: white;
+    border-radius: 28px;
+    padding: 28px;
+    box-shadow: 0 20px 60px rgba(59,42,74,0.15);
+  }
+
+  .toggle-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+
+  .toggle-pill {
+    display: flex;
+    background: var(--blush);
+    border-radius: 100px;
+    padding: 4px;
+  }
+
+  .toggle-pill span {
+    padding: 8px 18px;
+    border-radius: 100px;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--plum-soft);
+  }
+
+  .toggle-pill span.active {
+    background: var(--coral);
+    color: white;
+  }
+
+  .filter-chip {
+    background: var(--blush);
+    color: var(--plum);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: 100px;
+  }
+
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+
+  .profile-card {
+    background: var(--blush);
+    border-radius: 20px;
+    overflow: hidden;
+    text-align: left;
+  }
+
+  .card-photo {
+    height: 130px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Baloo 2', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    color: white;
+  }
+
+  .card-body {
+    padding: 12px 14px 16px;
+  }
+
+  .card-name {
+    font-weight: 700;
+    font-size: 15px;
+    margin-bottom: 2px;
+  }
+
+  .card-dist {
+    font-size: 12px;
+    color: var(--plum-soft);
+    margin-bottom: 8px;
+  }
+
+  .card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .card-tags span {
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 100px;
+    background: white;
+    color: var(--coral-dark);
+  }
+
+  /* ===== TYPE SPECIMEN ===== */
+  .type-specimen {
+    max-width: 900px;
+    margin: 0 auto 80px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+
+  .type-block {
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+  }
+
+  .type-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--coral-dark);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 14px;
+  }
+
+  .type-block h3 {
+    font-family: 'Baloo 2', sans-serif;
+    font-size: 36px;
+    margin-bottom: 8px;
+  }
+
+  .type-block p {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    color: var(--plum-soft);
+    line-height: 1.6;
+  }
+
+  footer {
+    text-align: center;
+    padding: 40px;
+    color: var(--plum-soft);
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  @media (max-width: 700px) {
+    .hero-wordmark { font-size: 52px; }
+    .card-grid { grid-template-columns: repeat(2, 1fr); }
+    .type-specimen { grid-template-columns: 1fr; }
+    nav .links { display: none; }
+    .palette { flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">
+    <span>NearBy</span>
+  </div>
+  <div class="links">
+    <span>How it works</span>
+    <span>Safety</span>
+    <span>Cities</span>
+  </div>
+  <div class="nav-cta">Get started</div>
+</nav>
+
+<section class="hero">
+  <div class="pin-hero">
+    <div class="ring"></div>
+    <div class="ring"></div>
+    <div class="ring"></div>
+    <div class="pin-core"></div>
+  </div>
+  <span class="hero-tag">No sign-up needed 👋</span>
+  <h1 class="hero-wordmark">NearBy<span class="dot">.</span></h1>
+  <p class="hero-sub">Real people, close by, no strings attached to a form. Verify once, build your profile, start browsing in under a minute.</p>
+  <div class="hero-buttons">
+    <div class="btn-primary">Start browsing</div>
+    <div class="btn-secondary">See how it works</div>
+  </div>
+</section>
+
+<div class="palette">
+  <div class="swatch" style="background:#FF6B57">Coral<br>#FF6B57</div>
+  <div class="swatch" style="background:#2FC8B4">Teal<br>#2FC8B4</div>
+  <div class="swatch" style="background:#FFB84D">Gold<br>#FFB84D</div>
+  <div class="swatch" style="background:#3B2A4A">Plum<br>#3B2A4A</div>
+  <div class="swatch" style="background:#6B5A7A">Plum Soft<br>#6B5A7A</div>
+</div>
+
+<h2 class="section-title">Browse your way</h2>
+<p class="section-sub">Grid view for scrolling, map view for "who's around right now"</p>
+
+<div class="browse-frame">
+  <div class="toggle-row">
+    <div class="toggle-pill">
+      <span class="active">Grid</span>
+      <span>Map</span>
+    </div>
+    <div class="filter-chip">📍 Within 5 km ▾</div>
+  </div>
+  <div class="card-grid">
+    <div class="profile-card">
+      <div class="card-photo" style="background:linear-gradient(135deg,#FF6B57,#FFB84D)">M</div>
+      <div class="card-body">
+        <div class="card-name">Mira, 29</div>
+        <div class="card-dist">1.2 km · Central</div>
+        <div class="card-tags"><span>Something casual</span></div>
+      </div>
+    </div>
+    <div class="profile-card">
+      <div class="card-photo" style="background:linear-gradient(135deg,#2FC8B4,#3B2A4A)">J</div>
+      <div class="card-body">
+        <div class="card-name">Jay, 34</div>
+        <div class="card-dist">2.8 km · Sai Ying Pun</div>
+        <div class="card-tags"><span>Drinks partner</span></div>
+      </div>
+    </div>
+    <div class="profile-card">
+      <div class="card-photo" style="background:linear-gradient(135deg,#FFB84D,#FF6B57)">T</div>
+      <div class="card-body">
+        <div class="card-name">Toni, 26</div>
+        <div class="card-dist">0.6 km · Wan Chai</div>
+        <div class="card-tags"><span>New friends</span></div>
+      </div>
+    </div>
+    <div class="profile-card">
+      <div class="card-photo" style="background:linear-gradient(135deg,#3B2A4A,#2FC8B4)">R</div>
+      <div class="card-body">
+        <div class="card-name">Remy, 31</div>
+        <div class="card-dist">3.4 km · Kennedy Town</div>
+        <div class="card-tags"><span>Not sure yet</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<h2 class="section-title">Type &amp; feel</h2>
+<p class="section-sub">Rounded, warm, easy on the eyes — never clinical</p>
+
+<div class="type-specimen">
+  <div class="type-block">
+    <div class="type-label">Display — Baloo 2</div>
+    <h3>Say hey.</h3>
+    <p>Used for headlines, the wordmark, and section titles. Rounded terminals keep the whole brand feeling soft and approachable rather than corporate.</p>
+  </div>
+  <div class="type-block">
+    <div class="type-label">Body — DM Sans</div>
+    <h3 style="font-family:'DM Sans',sans-serif;font-size:20px;font-weight:700;">Clean & readable</h3>
+    <p>Used for body copy, bios, and UI labels. Neutral and highly legible at small sizes, so cards and chat stay easy to scan on mobile.</p>
+  </div>
+</div>
+
+<footer>Branding concept — NearBy · Signature element: the pulsing location pin, echoing "someone new just appeared nearby"</footer>
+
+</body>
+</html>
